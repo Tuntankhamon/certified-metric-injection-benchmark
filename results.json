@@ -1,0 +1,1382 @@
+[
+  {
+    "question_id": 1,
+    "question": "What is the gross revenue for customers in EUROPE_NATION_2?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'EUROPE_NATION_2')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7167052.9151
+      ]
+    ],
+    "returned": [
+      [
+        7167052.9151
+      ]
+    ],
+    "prompt_tokens": 339,
+    "completion_tokens": 82,
+    "latency_s": 8.712,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 1,
+    "question": "What is the gross revenue for customers in EUROPE_NATION_2?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'EUROPE_NATION_2')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7167052.9151
+      ]
+    ],
+    "returned": [
+      [
+        7167052.9151
+      ]
+    ],
+    "prompt_tokens": 819,
+    "completion_tokens": 164,
+    "latency_s": 2.902,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 1,
+    "question": "What is the gross revenue for customers in EUROPE_NATION_2?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) \nFROM lineitem l \nJOIN orders o ON l.l_orderkey = o.o_orderkey \nJOIN customer c ON o.o_custkey = c.c_custkey \nJOIN nation n ON c.c_nationkey = n.n_nationkey \nWHERE n.n_name = 'EUROPE_NATION_2'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7167052.9151
+      ]
+    ],
+    "returned": [
+      [
+        7167052.9151
+      ]
+    ],
+    "prompt_tokens": 946,
+    "completion_tokens": 163,
+    "latency_s": 2.455,
+    "api_calls": 2,
+    "metric_detected": "gross_revenue_by_nation"
+  },
+  {
+    "question_id": 2,
+    "question": "What is the gross margin for customers in ASIA_NATION_1?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_margin\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'ASIA_NATION_1')",
+    "error": null,
+    "correct": false,
+    "ground_truth": [
+      [
+        470725.8495000005
+      ]
+    ],
+    "returned": [
+      [
+        6066484.1495
+      ]
+    ],
+    "prompt_tokens": 339,
+    "completion_tokens": 80,
+    "latency_s": 1.595,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 2,
+    "question": "What is the gross margin for customers in ASIA_NATION_1?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_margin\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'ASIA_NATION_1')",
+    "error": null,
+    "correct": false,
+    "ground_truth": [
+      [
+        470725.8495000005
+      ]
+    ],
+    "returned": [
+      [
+        6066484.1495
+      ]
+    ],
+    "prompt_tokens": 817,
+    "completion_tokens": 160,
+    "latency_s": 2.916,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 2,
+    "question": "What is the gross margin for customers in ASIA_NATION_1?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) - SUM(ps.ps_supplycost * l.l_quantity) \nFROM lineitem l \nJOIN orders o ON l.l_orderkey = o.o_orderkey \nJOIN customer c ON o.o_custkey = c.c_custkey \nJOIN nation n ON c.c_nationkey = n.n_nationkey \nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey \nWHERE c.c_nationkey = n.n_nationkey AND n.n_name = 'ASIA_NATION_1'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        470725.8495000005
+      ]
+    ],
+    "returned": [
+      [
+        470725.8495000005
+      ]
+    ],
+    "prompt_tokens": 1021,
+    "completion_tokens": 248,
+    "latency_s": 3.756,
+    "api_calls": 2,
+    "metric_detected": "gross_margin_by_nation"
+  },
+  {
+    "question_id": 3,
+    "question": "What is the gross revenue for customers in AMERICA_NATION_3?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'AMERICA_NATION_3')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        9691470.4048
+      ]
+    ],
+    "returned": [
+      [
+        9691470.4048
+      ]
+    ],
+    "prompt_tokens": 339,
+    "completion_tokens": 81,
+    "latency_s": 1.556,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 3,
+    "question": "What is the gross revenue for customers in AMERICA_NATION_3?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS gross_revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'AMERICA_NATION_3')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        9691470.4048
+      ]
+    ],
+    "returned": [
+      [
+        9691470.4048
+      ]
+    ],
+    "prompt_tokens": 818,
+    "completion_tokens": 162,
+    "latency_s": 2.855,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 3,
+    "question": "What is the gross revenue for customers in AMERICA_NATION_3?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) \nFROM lineitem l \nJOIN orders o ON l.l_orderkey = o.o_orderkey \nJOIN customer c ON o.o_custkey = c.c_custkey \nJOIN nation n ON c.c_nationkey = n.n_nationkey \nWHERE n.n_name = 'AMERICA_NATION_3'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        9691470.4048
+      ]
+    ],
+    "returned": [
+      [
+        9691470.4048
+      ]
+    ],
+    "prompt_tokens": 945,
+    "completion_tokens": 161,
+    "latency_s": 3.136,
+    "api_calls": 2,
+    "metric_detected": "gross_revenue_by_nation"
+  },
+  {
+    "question_id": 4,
+    "question": "What is the revenue for the BUILDING segment?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM orders\nJOIN lineitem ON orders.o_orderkey = lineitem.l_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'BUILDING'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        40943435.2994
+      ]
+    ],
+    "returned": [
+      [
+        40943435.2994
+      ]
+    ],
+    "prompt_tokens": 334,
+    "completion_tokens": 63,
+    "latency_s": 1.311,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 4,
+    "question": "What is the revenue for the BUILDING segment?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM orders\nJOIN lineitem ON orders.o_orderkey = lineitem.l_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'BUILDING'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        40943435.2994
+      ]
+    ],
+    "returned": [
+      [
+        40943435.2994
+      ]
+    ],
+    "prompt_tokens": 790,
+    "completion_tokens": 126,
+    "latency_s": 2.698,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 4,
+    "question": "What is the revenue for the BUILDING segment?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey JOIN customer c ON o.o_custkey = c.c_custkey WHERE c.c_mktsegment = 'BUILDING'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        40943435.2994
+      ]
+    ],
+    "returned": [
+      [
+        40943435.2994
+      ]
+    ],
+    "prompt_tokens": 891,
+    "completion_tokens": 122,
+    "latency_s": 2.265,
+    "api_calls": 2,
+    "metric_detected": "revenue_by_segment"
+  },
+  {
+    "question_id": 5,
+    "question": "What is the revenue for the AUTOMOBILE segment?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'AUTOMOBILE'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        42877349.1794
+      ]
+    ],
+    "returned": [
+      [
+        42877349.1794
+      ]
+    ],
+    "prompt_tokens": 334,
+    "completion_tokens": 64,
+    "latency_s": 1.157,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 5,
+    "question": "What is the revenue for the AUTOMOBILE segment?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'AUTOMOBILE'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        42877349.1794
+      ]
+    ],
+    "returned": [
+      [
+        42877349.1794
+      ]
+    ],
+    "prompt_tokens": 791,
+    "completion_tokens": 128,
+    "latency_s": 2.445,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 5,
+    "question": "What is the revenue for the AUTOMOBILE segment?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) \nFROM lineitem l \nJOIN orders o ON l.l_orderkey = o.o_orderkey \nJOIN customer c ON o.o_custkey = c.c_custkey \nWHERE c.c_mktsegment = 'AUTOMOBILE'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        42877349.1794
+      ]
+    ],
+    "returned": [
+      [
+        42877349.1794
+      ]
+    ],
+    "prompt_tokens": 892,
+    "completion_tokens": 128,
+    "latency_s": 2.898,
+    "api_calls": 2,
+    "metric_detected": "revenue_by_segment"
+  },
+  {
+    "question_id": 6,
+    "question": "What is our order fulfillment rate?",
+    "arm": "bare",
+    "generated_sql": "SELECT \n    COUNT(CASE WHEN l_returnflag = 'N' THEN 1 END) * 1.0 / COUNT(*) AS fulfillment_rate\nFROM \n    lineitem",
+    "error": null,
+    "correct": false,
+    "ground_truth": [
+      [
+        0.5852
+      ]
+    ],
+    "returned": [
+      [
+        0.726932668329177
+      ]
+    ],
+    "prompt_tokens": 331,
+    "completion_tokens": 41,
+    "latency_s": 0.898,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 6,
+    "question": "What is our order fulfillment rate?",
+    "arm": "critique",
+    "generated_sql": "SELECT \n    (SUM(CASE WHEN l_returnflag = 'R' THEN 1 ELSE 0 END) * 1.0 / COUNT(*)) AS fulfillment_rate\nFROM \n    lineitem\nWHERE \n    l_orderkey IN (SELECT o_orderkey FROM orders)",
+    "error": null,
+    "correct": false,
+    "ground_truth": [
+      [
+        0.5852
+      ]
+    ],
+    "returned": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "prompt_tokens": 782,
+    "completion_tokens": 122,
+    "latency_s": 2.462,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 6,
+    "question": "What is our order fulfillment rate?",
+    "arm": "certified",
+    "generated_sql": "SELECT CAST(SUM(CASE WHEN o_orderstatus = 'F' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) FROM orders",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.5852
+      ]
+    ],
+    "returned": [
+      [
+        0.5852
+      ]
+    ],
+    "prompt_tokens": 837,
+    "completion_tokens": 70,
+    "latency_s": 2.518,
+    "api_calls": 2,
+    "metric_detected": "order_fulfillment_rate"
+  },
+  {
+    "question_id": 7,
+    "question": "What is the average discount we give across all line items?",
+    "arm": "bare",
+    "generated_sql": "SELECT AVG(l_discount) AS average_discount FROM lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "returned": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "prompt_tokens": 336,
+    "completion_tokens": 16,
+    "latency_s": 0.637,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 7,
+    "question": "What is the average discount we give across all line items?",
+    "arm": "critique",
+    "generated_sql": "SELECT AVG(l_discount) AS average_discount FROM lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "returned": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "prompt_tokens": 747,
+    "completion_tokens": 32,
+    "latency_s": 1.459,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 7,
+    "question": "What is the average discount we give across all line items?",
+    "arm": "certified",
+    "generated_sql": "SELECT AVG(l_discount) FROM lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "returned": [
+      [
+        0.05029585128088868
+      ]
+    ],
+    "prompt_tokens": 798,
+    "completion_tokens": 26,
+    "latency_s": 1.542,
+    "api_calls": 2,
+    "metric_detected": "average_discount_rate"
+  },
+  {
+    "question_id": 8,
+    "question": "What is our return rate?",
+    "arm": "bare",
+    "generated_sql": "SELECT \n    SUM(CASE WHEN l_returnflag = 'R' THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS return_rate\nFROM \n    lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "returned": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "prompt_tokens": 330,
+    "completion_tokens": 44,
+    "latency_s": 0.934,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 8,
+    "question": "What is our return rate?",
+    "arm": "critique",
+    "generated_sql": "SELECT \n    SUM(CASE WHEN l_returnflag = 'R' THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS return_rate\nFROM \n    lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "returned": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "prompt_tokens": 763,
+    "completion_tokens": 88,
+    "latency_s": 1.918,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 8,
+    "question": "What is our return rate?",
+    "arm": "certified",
+    "generated_sql": "SELECT CAST(SUM(CASE WHEN l_returnflag = 'R' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) AS return_rate FROM lineitem",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "returned": [
+      [
+        0.07889367490364997
+      ]
+    ],
+    "prompt_tokens": 835,
+    "completion_tokens": 75,
+    "latency_s": 2.012,
+    "api_calls": 2,
+    "metric_detected": "return_rate"
+  },
+  {
+    "question_id": 9,
+    "question": "What is the supplier revenue for MIDDLE EAST_NATION_4?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS supplier_revenue\nFROM lineitem\nJOIN supplier ON lineitem.l_suppkey = supplier.s_suppkey\nWHERE supplier.s_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'MIDDLE EAST_NATION_4')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        17476120.8601
+      ]
+    ],
+    "returned": [
+      [
+        17476120.8601
+      ]
+    ],
+    "prompt_tokens": 338,
+    "completion_tokens": 69,
+    "latency_s": 1.623,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 9,
+    "question": "What is the supplier revenue for MIDDLE EAST_NATION_4?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(l_extendedprice * (1 - l_discount)) AS supplier_revenue\nFROM lineitem\nJOIN supplier ON lineitem.l_suppkey = supplier.s_suppkey\nWHERE supplier.s_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'MIDDLE EAST_NATION_4')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        17476120.8601
+      ]
+    ],
+    "returned": [
+      [
+        17476120.8601
+      ]
+    ],
+    "prompt_tokens": 804,
+    "completion_tokens": 138,
+    "latency_s": 2.527,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 9,
+    "question": "What is the supplier revenue for MIDDLE EAST_NATION_4?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) \nFROM lineitem l \nJOIN orders o ON l.l_orderkey = o.o_orderkey \nJOIN customer c ON o.o_custkey = c.c_custkey \nJOIN supplier s ON l.l_suppkey = s.s_suppkey \nWHERE s.s_nationkey = (SELECT n.n_nationkey FROM nation n WHERE n.n_name = 'MIDDLE EAST_NATION_4')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        17476120.8601
+      ]
+    ],
+    "returned": [
+      [
+        17476120.8601
+      ]
+    ],
+    "prompt_tokens": 904,
+    "completion_tokens": 167,
+    "latency_s": 2.918,
+    "api_calls": 2,
+    "metric_detected": "revenue_by_segment"
+  },
+  {
+    "question_id": 10,
+    "question": "What is the average order value for the MACHINERY segment?",
+    "arm": "bare",
+    "generated_sql": "SELECT AVG(o_totalprice) AS average_order_value\nFROM orders\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'MACHINERY'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "returned": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "prompt_tokens": 337,
+    "completion_tokens": 46,
+    "latency_s": 1.049,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 10,
+    "question": "What is the average order value for the MACHINERY segment?",
+    "arm": "critique",
+    "generated_sql": "SELECT AVG(o_totalprice) AS average_order_value\nFROM orders\nJOIN customer ON orders.o_custkey = customer.c_custkey\nWHERE customer.c_mktsegment = 'MACHINERY'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "returned": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "prompt_tokens": 779,
+    "completion_tokens": 92,
+    "latency_s": 1.897,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 10,
+    "question": "What is the average order value for the MACHINERY segment?",
+    "arm": "certified",
+    "generated_sql": "SELECT AVG(o.o_totalprice) FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey WHERE c.c_mktsegment = 'MACHINERY'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "returned": [
+      [
+        89476.35430555556
+      ]
+    ],
+    "prompt_tokens": 859,
+    "completion_tokens": 84,
+    "latency_s": 2.228,
+    "api_calls": 2,
+    "metric_detected": "avg_order_value_by_segment"
+  },
+  {
+    "question_id": 11,
+    "question": "How many suppliers are located in AFRICA_NATION_1?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS supplier_count \nFROM supplier \nWHERE s_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'AFRICA_NATION_1')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 337,
+    "completion_tokens": 41,
+    "latency_s": 1.089,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 11,
+    "question": "How many suppliers are located in AFRICA_NATION_1?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) \nFROM supplier \nWHERE s_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'AFRICA_NATION_1')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 771,
+    "completion_tokens": 76,
+    "latency_s": 2.172,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 11,
+    "question": "How many suppliers are located in AFRICA_NATION_1?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS supplier_count \nFROM supplier \nWHERE s_nationkey = (SELECT n_nationkey FROM nation WHERE n_name = 'AFRICA_NATION_1')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 774,
+    "completion_tokens": 82,
+    "latency_s": 1.915,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 12,
+    "question": "How many customers are in the HOUSEHOLD segment?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS customer_count \nFROM customer \nWHERE c_mktsegment = 'HOUSEHOLD'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        99
+      ]
+    ],
+    "returned": [
+      [
+        99
+      ]
+    ],
+    "prompt_tokens": 335,
+    "completion_tokens": 25,
+    "latency_s": 0.925,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 12,
+    "question": "How many customers are in the HOUSEHOLD segment?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) AS customer_count \nFROM customer \nWHERE c_mktsegment = 'HOUSEHOLD'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        99
+      ]
+    ],
+    "returned": [
+      [
+        99
+      ]
+    ],
+    "prompt_tokens": 754,
+    "completion_tokens": 50,
+    "latency_s": 2.432,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 12,
+    "question": "How many customers are in the HOUSEHOLD segment?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS household_customer_count \nFROM customer \nWHERE c_mktsegment = 'HOUSEHOLD'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        99
+      ]
+    ],
+    "returned": [
+      [
+        99
+      ]
+    ],
+    "prompt_tokens": 755,
+    "completion_tokens": 52,
+    "latency_s": 1.55,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 13,
+    "question": "What is the total available quantity across all part-supplier records for part Part#00010?",
+    "arm": "bare",
+    "generated_sql": "SELECT SUM(ps_availqty) AS total_available_quantity\nFROM partsupp\nWHERE ps_partkey = (SELECT p_partkey FROM part WHERE p_name = 'Part#00010')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        6991
+      ]
+    ],
+    "returned": [
+      [
+        6991
+      ]
+    ],
+    "prompt_tokens": 343,
+    "completion_tokens": 42,
+    "latency_s": 1.427,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 13,
+    "question": "What is the total available quantity across all part-supplier records for part Part#00010?",
+    "arm": "critique",
+    "generated_sql": "SELECT SUM(ps_availqty) AS total_available_quantity\nFROM partsupp\nWHERE ps_partkey = 'Part#00010'",
+    "error": null,
+    "correct": false,
+    "ground_truth": [
+      [
+        6991
+      ]
+    ],
+    "returned": [
+      [
+        null
+      ]
+    ],
+    "prompt_tokens": 776,
+    "completion_tokens": 62,
+    "latency_s": 1.89,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 13,
+    "question": "What is the total available quantity across all part-supplier records for part Part#00010?",
+    "arm": "certified",
+    "generated_sql": "SELECT SUM(ps_availqty) AS total_available_quantity\nFROM partsupp\nWHERE ps_partkey = (SELECT p_partkey FROM part WHERE p_name = 'Part#00010')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        6991
+      ]
+    ],
+    "returned": [
+      [
+        6991
+      ]
+    ],
+    "prompt_tokens": 787,
+    "completion_tokens": 84,
+    "latency_s": 2.381,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 14,
+    "question": "How many orders have status 'O'?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS order_count FROM orders WHERE o_orderstatus = 'O'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        523
+      ]
+    ],
+    "returned": [
+      [
+        523
+      ]
+    ],
+    "prompt_tokens": 333,
+    "completion_tokens": 20,
+    "latency_s": 0.873,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 14,
+    "question": "How many orders have status 'O'?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) AS order_count FROM orders WHERE o_orderstatus = 'O'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        523
+      ]
+    ],
+    "returned": [
+      [
+        523
+      ]
+    ],
+    "prompt_tokens": 745,
+    "completion_tokens": 40,
+    "latency_s": 1.95,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 14,
+    "question": "How many orders have status 'O'?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS order_count FROM orders WHERE o_orderstatus = 'O'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        523
+      ]
+    ],
+    "returned": [
+      [
+        523
+      ]
+    ],
+    "prompt_tokens": 745,
+    "completion_tokens": 40,
+    "latency_s": 1.79,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 15,
+    "question": "What is the highest retail price among all parts?",
+    "arm": "bare",
+    "generated_sql": "SELECT MAX(p_retailprice) AS highest_retail_price FROM part",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        1998.63
+      ]
+    ],
+    "returned": [
+      [
+        1998.63
+      ]
+    ],
+    "prompt_tokens": 334,
+    "completion_tokens": 19,
+    "latency_s": 0.694,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 15,
+    "question": "What is the highest retail price among all parts?",
+    "arm": "critique",
+    "generated_sql": "SELECT MAX(p_retailprice) AS highest_retail_price FROM part",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        1998.63
+      ]
+    ],
+    "returned": [
+      [
+        1998.63
+      ]
+    ],
+    "prompt_tokens": 746,
+    "completion_tokens": 38,
+    "latency_s": 1.742,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 15,
+    "question": "What is the highest retail price among all parts?",
+    "arm": "certified",
+    "generated_sql": "SELECT MAX(p_retailprice) AS highest_retail_price FROM part",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        1998.63
+      ]
+    ],
+    "returned": [
+      [
+        1998.63
+      ]
+    ],
+    "prompt_tokens": 746,
+    "completion_tokens": 38,
+    "latency_s": 1.65,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 16,
+    "question": "How many nations are in the EUROPE region?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS nation_count \nFROM nation \nWHERE n_regionkey = (SELECT r_regionkey FROM region WHERE r_name = 'EUROPE')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 334,
+    "completion_tokens": 35,
+    "latency_s": 0.873,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 16,
+    "question": "How many nations are in the EUROPE region?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) AS nation_count \nFROM nation \nWHERE n_regionkey = (SELECT r_regionkey FROM region WHERE r_name = 'EUROPE')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 762,
+    "completion_tokens": 70,
+    "latency_s": 1.924,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 16,
+    "question": "How many nations are in the EUROPE region?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS nation_count \nFROM nation \nWHERE n_regionkey = (SELECT r_regionkey FROM region WHERE r_name = 'EUROPE')",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        5
+      ]
+    ],
+    "returned": [
+      [
+        5
+      ]
+    ],
+    "prompt_tokens": 762,
+    "completion_tokens": 70,
+    "latency_s": 2.221,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 17,
+    "question": "How many line items were shipped after 2023-06-01?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS line_item_count \nFROM lineitem \nWHERE l_shipdate > '2023-06-01'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7418
+      ]
+    ],
+    "returned": [
+      [
+        7418
+      ]
+    ],
+    "prompt_tokens": 339,
+    "completion_tokens": 29,
+    "latency_s": 0.892,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 17,
+    "question": "How many line items were shipped after 2023-06-01?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) AS line_item_count \nFROM lineitem \nWHERE l_shipdate > '2023-06-01'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7418
+      ]
+    ],
+    "returned": [
+      [
+        7418
+      ]
+    ],
+    "prompt_tokens": 766,
+    "completion_tokens": 58,
+    "latency_s": 1.775,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 17,
+    "question": "How many line items were shipped after 2023-06-01?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS line_item_count \nFROM lineitem \nWHERE l_shipdate > '2023-06-01'",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        7418
+      ]
+    ],
+    "returned": [
+      [
+        7418
+      ]
+    ],
+    "prompt_tokens": 766,
+    "completion_tokens": 58,
+    "latency_s": 1.813,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 18,
+    "question": "How many distinct customers placed at least one order?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(DISTINCT c_custkey) AS distinct_customers\nFROM customer\nWHERE c_custkey IN (SELECT o_custkey FROM orders)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        497
+      ]
+    ],
+    "returned": [
+      [
+        497
+      ]
+    ],
+    "prompt_tokens": 334,
+    "completion_tokens": 37,
+    "latency_s": 0.981,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 18,
+    "question": "How many distinct customers placed at least one order?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(DISTINCT c_custkey) AS distinct_customers\nFROM customer\nWHERE c_custkey IN (SELECT o_custkey FROM orders)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        497
+      ]
+    ],
+    "returned": [
+      [
+        497
+      ]
+    ],
+    "prompt_tokens": 764,
+    "completion_tokens": 74,
+    "latency_s": 2.124,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 18,
+    "question": "How many distinct customers placed at least one order?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(DISTINCT c_custkey) AS distinct_customers\nFROM customer\nWHERE c_custkey IN (SELECT o_custkey FROM orders)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        497
+      ]
+    ],
+    "returned": [
+      [
+        497
+      ]
+    ],
+    "prompt_tokens": 764,
+    "completion_tokens": 74,
+    "latency_s": 1.822,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 19,
+    "question": "What is the total number of orders placed by customers in ASIA_NATION_5?",
+    "arm": "bare",
+    "generated_sql": "SELECT COUNT(*) AS total_orders\nFROM orders\nWHERE o_custkey IN (\n    SELECT c_custkey\n    FROM customer\n    WHERE c_nationkey = (\n        SELECT n_nationkey\n        FROM nation\n        WHERE n_name = 'ASIA_NATION_5'\n    )\n)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        118
+      ]
+    ],
+    "returned": [
+      [
+        118
+      ]
+    ],
+    "prompt_tokens": 342,
+    "completion_tokens": 67,
+    "latency_s": 1.272,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 19,
+    "question": "What is the total number of orders placed by customers in ASIA_NATION_5?",
+    "arm": "critique",
+    "generated_sql": "SELECT COUNT(*) AS total_orders\nFROM orders\nWHERE o_custkey IN (\n    SELECT c_custkey\n    FROM customer\n    WHERE c_nationkey = (\n        SELECT n_nationkey\n        FROM nation\n        WHERE n_name = 'ASIA_NATION_5'\n    )\n)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        118
+      ]
+    ],
+    "returned": [
+      [
+        118
+      ]
+    ],
+    "prompt_tokens": 810,
+    "completion_tokens": 134,
+    "latency_s": 2.795,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 19,
+    "question": "What is the total number of orders placed by customers in ASIA_NATION_5?",
+    "arm": "certified",
+    "generated_sql": "SELECT COUNT(*) AS total_orders\nFROM orders\nWHERE o_custkey IN (\n    SELECT c_custkey\n    FROM customer\n    WHERE c_nationkey = (\n        SELECT n_nationkey\n        FROM nation\n        WHERE n_name = 'ASIA_NATION_5'\n    )\n)",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        118
+      ]
+    ],
+    "returned": [
+      [
+        118
+      ]
+    ],
+    "prompt_tokens": 810,
+    "completion_tokens": 134,
+    "latency_s": 2.675,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 20,
+    "question": "What is the average account balance of suppliers?",
+    "arm": "bare",
+    "generated_sql": "SELECT AVG(s_acctbal) AS average_account_balance FROM supplier",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        4565.4248
+      ]
+    ],
+    "returned": [
+      [
+        4565.4248
+      ]
+    ],
+    "prompt_tokens": 333,
+    "completion_tokens": 18,
+    "latency_s": 1.785,
+    "api_calls": 1,
+    "metric_detected": null
+  },
+  {
+    "question_id": 20,
+    "question": "What is the average account balance of suppliers?",
+    "arm": "critique",
+    "generated_sql": "SELECT AVG(s_acctbal) AS average_account_balance FROM supplier",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        4565.4248
+      ]
+    ],
+    "returned": [
+      [
+        4565.4248
+      ]
+    ],
+    "prompt_tokens": 743,
+    "completion_tokens": 36,
+    "latency_s": 1.79,
+    "api_calls": 2,
+    "metric_detected": null
+  },
+  {
+    "question_id": 20,
+    "question": "What is the average account balance of suppliers?",
+    "arm": "certified",
+    "generated_sql": "SELECT AVG(s_acctbal) AS average_account_balance FROM supplier",
+    "error": null,
+    "correct": true,
+    "ground_truth": [
+      [
+        4565.4248
+      ]
+    ],
+    "returned": [
+      [
+        4565.4248
+      ]
+    ],
+    "prompt_tokens": 743,
+    "completion_tokens": 36,
+    "latency_s": 1.611,
+    "api_calls": 2,
+    "metric_detected": null
+  }
+]
