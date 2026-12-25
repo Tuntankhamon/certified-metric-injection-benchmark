@@ -68,3 +68,30 @@ for the accuracy improvement.
 
 Code and synthetic data in this repository are released under the MIT
 License. See `LICENSE`.
+
+## Version 2: extended evaluation (local models, no API cost)
+
+The revised paper supersedes the 20-question pilot above with 116 test questions and a local model
+(Qwen2.5-Coder 7B through Ollama; bge-m3 embeddings).
+
+| File | Purpose |
+|---|---|
+| `questions_v2.py` | Seeded dev (27) and test (116) questions. |
+| `harness_local.py`, `harness_v2.py` | Experimental conditions, resumable runs. |
+| `large_schema.py` | Builds `bench_large.db` (36 tables). |
+| `analyze_v2.py` | Accuracy with bootstrap intervals and exact McNemar tests. |
+| `drift.py` | Catalog drift detection experiment (no model). |
+| `results_v2_run1.*`, `results_v2_big.*`, `results_drift.md` | Raw results and tables. |
+
+```bash
+ollama pull qwen2.5-coder:7b && ollama pull bge-m3
+pip install openai
+OUT_TAG=run1 python harness_v2.py
+python large_schema.py
+SCHEMA=large OUT_TAG=big ARMS=bare,certified_sem,dail_clean,din,certified_dail python harness_v2.py
+python analyze_v2.py run1 && python analyze_v2.py big && python drift.py
+```
+
+The `dail` condition in `results_v2_run1.jsonl` is kept for transparency but is **not valid**: its few-shot pool
+contained gold SQL identical to the test question. Use `dail_clean`.
+The `din` and `dail` conditions are simplified re-implementations, not the original systems.

@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .env
+bench_large.db
+__pycache__/
+*.log
+results_speedtest.*
