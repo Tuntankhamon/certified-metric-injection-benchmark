@@ -5,3 +5,4 @@ bench_large.db
 __pycache__/
 *.log
 results_speedtest.*
+bird/dados/

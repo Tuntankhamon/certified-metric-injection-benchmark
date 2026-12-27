@@ -95,3 +95,21 @@ python analyze_v2.py run1 && python analyze_v2.py big && python drift.py
 The `dail` condition in `results_v2_run1.jsonl` is kept for transparency but is **not valid**: its few-shot pool
 contained gold SQL identical to the test question. Use `dail_clean`.
 The `din` and `dail` conditions are simplified re-implementations, not the original systems.
+
+## Public benchmark: BIRD Mini-Dev
+
+`bird/harness_bird.py` repeats the injection experiment on BIRD Mini-Dev (500 questions, 498 distinct,
+11 databases). The catalog of each database is built from the "evidence" statements of its questions.
+Download Mini-Dev from the BIRD authors (https://github.com/bird-bench/mini_dev) into `bird/dados/minidev/`;
+it is not redistributed here. Raw results are in `bird/results_bird.jsonl`.
+
+| Condition | Execution accuracy |
+|---|---|
+| `bare` | 25.9% |
+| `catalog` (3 retrieved definitions) | 40.4% |
+| `oracle` (the question's own definition) | 46.6% |
+
+```bash
+python bird/harness_bird.py          # resumable
+python bird/harness_bird.py tabela   # summary
+```
